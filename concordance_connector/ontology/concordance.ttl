@@ -1,0 +1,54 @@
+@prefix : <https://knuckles-team.github.io/ontology/connector/concordance#> .
+@prefix core: <https://knuckles-team.github.io/ontology/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Concordance classes. Every class extends the parents the declared catalog of the
+# pinned medulla release holds, through rdfs:subClassOf. The pack never imports
+# the parent ontology. The join properties carry the fleet joins the spec states.
+
+:WikidataEntity a owl:Class ;
+    rdfs:subClassOf core:Concept ;
+    rdfs:label "Wikidata Entity" ;
+    rdfs:comment "A wikidata entity record the connector serves." .
+
+:WikidataSparqlResult a owl:Class ;
+    rdfs:subClassOf core:SearchResult, core:Concept ;
+    rdfs:label "Wikidata Sparql Result" ;
+    rdfs:comment "A wikidata sparql result record the connector serves." .
+
+:taxonIdentity a owl:ObjectProperty ;
+    rdfs:label "taxon identity" ;
+    rdfs:comment "Links a wikidata entity to the taxon it joins on." ;
+    rdfs:domain :WikidataEntity ;
+    rdfs:range core:Taxon .
+
+:chemicalIdentity a owl:ObjectProperty ;
+    rdfs:label "chemical identity" ;
+    rdfs:comment "Links a wikidata entity to the chemicalentityterm it joins on." ;
+    rdfs:domain :WikidataEntity ;
+    rdfs:range core:ChemicalEntityTerm .
+
+:placeIdentity a owl:ObjectProperty ;
+    rdfs:label "place identity" ;
+    rdfs:comment "Links a wikidata entity to the place it joins on." ;
+    rdfs:domain :WikidataEntity ;
+    rdfs:range core:Place .
+
+:regionIdentity a owl:ObjectProperty ;
+    rdfs:label "region identity" ;
+    rdfs:comment "Links a wikidata entity to the region it joins on." ;
+    rdfs:domain :WikidataEntity ;
+    rdfs:range core:Region .
+
+:jurisdictionIdentity a owl:ObjectProperty ;
+    rdfs:label "jurisdiction identity" ;
+    rdfs:comment "Links a wikidata entity to the geopoliticalentity it joins on." ;
+    rdfs:domain :WikidataEntity ;
+    rdfs:range core:GeopoliticalEntity .
+
+:queryResultDataset a owl:ObjectProperty ;
+    rdfs:label "query result dataset" ;
+    rdfs:comment "Links a wikidata sparql result to the dataset it joins on." ;
+    rdfs:domain :WikidataSparqlResult ;
+    rdfs:range core:Dataset .

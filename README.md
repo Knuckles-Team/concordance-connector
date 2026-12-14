@@ -1,0 +1,65 @@
+# concordance-connector
+
+![PyPI - Version](https://img.shields.io/pypi/v/concordance-connector)
+![PyPI - License](https://img.shields.io/pypi/l/concordance-connector)
+![GitHub last commit](https://img.shields.io/github/last-commit/Knuckles-Team/concordance-connector)
+
+> MCP connector for Concordance.
+
+## Overview
+
+The connector serves the Concordance API over MCP, one tool per operation, one prefix per upstream. The SDK serves everything over MCP: tools, prompts, skills, ontology resources and the data-source declaration (`connector://resources`).
+
+## Tools
+
+The SDK serves one tool per operation, named `<prefix>_<method>`, one prefix per upstream. The HTTP verb sets the risk class: GET reads, PUT and POST write, DELETE asks for confirmation.
+
+| Tool | What it does |
+|---|---|
+| `wikidata_api_entity_json` | Entity data as JSON by QID |
+| `wikidata_sparql_sparql_query` | Run a SPARQL query against Wikidata |
+
+## Data sources
+
+Declared in `concordance_connector/connector_sources.py` and served as `connector://resources`.
+
+| Source | Tool | Record type |
+|---|---|---|
+| `wikidata_api_wikidata_entity` | `wikidata_api_entity_json` | `WikidataEntity` |
+| `wikidata_sparql_wikidata_sparql_result` | `wikidata_sparql_sparql_query` | `WikidataSparqlResult` |
+
+## Installation
+
+```bash
+pip install concordance-connector
+concordance-connector --transport stdio
+```
+
+For HTTP, `concordance-connector --transport streamable-http --host 0.0.0.0 --port 8000`. The connector is also published as a container image by the shared release pipeline.
+
+## Configuration
+
+| Variable | Kind | Meaning |
+|---|---|---|
+| `CONCORDANCE_WIKIDATA_BASE_URL` | Endpoint | The wikidata_api API base URL. |
+| `CONCORDANCE_WDQS_BASE_URL` | Endpoint | The wikidata_sparql API base URL. |
+
+Transport, auth, TLS profile, retries and credential rotation are SDK components; see the scion-sdk documentation for the inherited `SCION_*` and `MCP_*` variables.
+
+## Specifications
+
+Every behavior is a row in `specs/concordance-connector/` with a bound test (`specs/README.md` indexes the specs). Status is computed, never written. `specs/concordance-connector/research.md` ends with a `Reviewer:` line that reads `pending` until a different agent has run the `spec-red-team` skill.
+
+## Development
+
+```bash
+uv sync --all-extras
+uv run pytest
+uvx pre-commit run --all-files
+```
+
+`AGENTS.md` holds the contributor guidance, the spec-driven flow and the release steps (bump first, tag last).
+
+## License
+
+MIT. See `LICENSE`.
