@@ -1,0 +1,94 @@
+name: concordance
+summary: 'Cross-domain identity hub over Wikidata: entity JSON by QID and the Wikidata SPARQL endpoint.
+  Resolves one shared identity (QID) for ships, places, elements, minerals, species, organisations, public
+  figures, software and standards and exposes cross-identifiers (IMO, MMSI, ISO 3166, CAS, InChIKey, DOI,
+  GBIF taxon, NORAD). The MediaWiki Action API search and claims routes are catalogued in the brief but
+  withheld from the generated surface by the generator''s reserved `action` argument rule. Read-only,
+  keyless.'
+description: Resolves shared identities and cross-identifiers for entities through Wikidata entity records
+  and its SPARQL endpoint.
+kind: rest
+upstreams:
+- prefix: wikidata_api
+  auth: none
+  base_url_env: CONCORDANCE_WIKIDATA_BASE_URL
+  record:
+    class: WikidataEntity
+    parent: Concept
+  operations:
+  - name: entity_json
+    method: GET
+    path: /entity/{qid}.json
+    summary: Entity data as JSON by QID.
+- prefix: wikidata_sparql
+  auth: none
+  base_url_env: CONCORDANCE_WDQS_BASE_URL
+  record:
+    class: WikidataSparqlResult
+    parent: SearchResult
+  operations:
+  - name: sparql_query
+    method: GET
+    path: /sparql
+    summary: Run a SPARQL query against Wikidata.
+    query:
+    - query
+    - format
+joins:
+- question: Which taxa and compounds in fieldguide and periodica resolve to the same concordance QIDs
+    as the ships, places and minerals the fleet tracks?
+  connectors:
+  - fieldguide-connector
+  - periodica-connector
+  keys: GBIF taxon key, CAS, InChIKey and IMO numbers to QIDs
+  owl: WikidataEntity taxonIdentity core:Taxon; WikidataEntity chemicalIdentity core:ChemicalEntityTerm
+  properties:
+  - name: taxonIdentity
+    domain: WikidataEntity
+    range: Taxon
+  - name: chemicalIdentity
+    domain: WikidataEntity
+    range: ChemicalEntityTerm
+  shacl: every identity claim carries the cross-identifier it resolves
+  uql: SELECT ?e ?t WHERE { ?e a co:WikidataEntity ; co:taxonIdentity ?t }
+- question: Which stratigraph units and astrolabe bodies carry the place and sky identities concordance
+    resolves?
+  connectors:
+  - stratigraph-connector
+  - astrolabe-connector
+  keys: Macrostrat unit names, MRDS deposit names and body names to QIDs
+  owl: WikidataEntity placeIdentity core:Place; WikidataEntity regionIdentity core:Region
+  properties:
+  - name: placeIdentity
+    domain: WikidataEntity
+    range: Place
+  - name: regionIdentity
+    domain: WikidataEntity
+    range: Region
+  shacl: every place identity resolves to a core place or region
+  uql: SELECT ?e ?p WHERE { ?e a co:WikidataEntity ; co:placeIdentity ?p }
+- question: Which deedline parcels and townsquare communities resolve through concordance jurisdictions?
+  connectors:
+  - deedline-connector
+  - townsquare-connector
+  keys: parcel APNs, zoning codes and census geographies to QIDs
+  owl: WikidataEntity jurisdictionIdentity core:GeopoliticalEntity
+  properties:
+  - name: jurisdictionIdentity
+    domain: WikidataEntity
+    range: GeopoliticalEntity
+  shacl: every jurisdiction identity resolves to a geopolitical entity
+  uql: SELECT ?e ?g WHERE { ?e a co:WikidataEntity ; co:jurisdictionIdentity ?g }
+- question: Which Wikidata SPARQL results carry the identity and cross-identifier facts the rest of the
+    fleet joins on?
+  connectors:
+  - theorema-connector
+  - utilityline-connector
+  keys: SPARQL result bindings to facility, well and pipeline identities
+  owl: WikidataSparqlResult queryResultDataset core:Dataset
+  properties:
+  - name: queryResultDataset
+    domain: WikidataSparqlResult
+    range: https://knuckles-team.github.io/ontology/core#Dataset
+  shacl: every SPARQL result is filed as a dataset with its query
+  uql: SELECT ?r WHERE { ?r a co:WikidataSparqlResult ; co:queryResultDataset ?d }
