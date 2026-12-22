@@ -4,11 +4,15 @@
 ![PyPI - License](https://img.shields.io/pypi/l/concordance-connector)
 ![GitHub last commit](https://img.shields.io/github/last-commit/Knuckles-Team/concordance-connector)
 
-> MCP connector for Concordance.
+> Resolves shared identities and cross-identifiers for entities through Wikidata entity records and its SPARQL endpoint.
 
 ## Overview
 
-The connector serves the Concordance API over MCP, one tool per operation, one prefix per upstream. The SDK serves everything over MCP: tools, prompts, skills, ontology resources and the data-source declaration (`connector://resources`).
+The connector serves the Wikidata entity and SPARQL interfaces over MCP, one tool per operation, one prefix per interface. It only reads, and it needs no key. The SDK serves everything over MCP: tools, prompts, skills, ontology resources and the data-source declaration (`connector://resources`).
+
+Example question: "Which Wikidata item is caffeine, and what are its CAS number and InChIKey?"
+
+Wikidata is an independent project. This connector is not affiliated with it.
 
 ## Tools
 
@@ -41,8 +45,8 @@ For HTTP, `concordance-connector --transport streamable-http --host 0.0.0.0 --po
 
 | Variable | Kind | Meaning |
 |---|---|---|
-| `CONCORDANCE_WIKIDATA_BASE_URL` | Endpoint | The wikidata_api API base URL. |
-| `CONCORDANCE_WDQS_BASE_URL` | Endpoint | The wikidata_sparql API base URL. |
+| `CONCORDANCE_WIKIDATA_BASE_URL` | Endpoint | The address of the Wikidata entity data interface. |
+| `CONCORDANCE_WDQS_BASE_URL` | Endpoint | The address of the Wikidata SPARQL endpoint. |
 
 Transport, auth, TLS profile, retries and credential rotation are SDK components; see the scion-sdk documentation for the inherited `SCION_*` and `MCP_*` variables.
 
