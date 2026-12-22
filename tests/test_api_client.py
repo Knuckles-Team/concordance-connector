@@ -19,14 +19,22 @@ def _client(handler):
 
 # (client class, method, HTTP verb, path as sent, arguments, query, body)
 OPERATIONS = (
-    (WikidataApiApi, "entity_json", "get", "/entity/1.json", {"qid": "1"}, {}, None),
+    (
+        WikidataApiApi,
+        "entity_json",
+        "get",
+        "/wiki/Special:EntityData/1.json",
+        {"qid": "1"},
+        {},
+        None,
+    ),
     (
         WikidataSparqlApi,
         "sparql_query",
         "get",
         "/sparql",
-        {"query": "x", "format": "x"},
-        {"query": "x", "format": "x"},
+        {"query": "x"},
+        {"format": "json", "query": "x"},
         None,
     ),
 )

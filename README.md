@@ -25,7 +25,7 @@ The SDK serves one tool per operation, named `<prefix>_<method>`, one prefix per
 
 ## Data sources
 
-Declared in `concordance_connector/connector_sources.py` and served as `connector://resources`.
+Declared in `concordance_connector/connector_sources.py` and served as `connector://resources`. A declaration names the tool and its record class. Loading these records into a knowledge graph has not been tested yet.
 
 | Source | Tool | Record type |
 |---|---|---|
@@ -43,10 +43,17 @@ For HTTP, `concordance-connector --transport streamable-http --host 0.0.0.0 --po
 
 ## Configuration
 
+Set both addresses before the first call. These are the public ones:
+
+```bash
+export CONCORDANCE_WIKIDATA_BASE_URL=https://www.wikidata.org
+export CONCORDANCE_WDQS_BASE_URL=https://query.wikidata.org
+```
+
 | Variable | Kind | Meaning |
 |---|---|---|
-| `CONCORDANCE_WIKIDATA_BASE_URL` | Endpoint | The address of the Wikidata entity data interface. |
-| `CONCORDANCE_WDQS_BASE_URL` | Endpoint | The address of the Wikidata SPARQL endpoint. |
+| `CONCORDANCE_WIKIDATA_BASE_URL` | Endpoint, required | The address of the Wikidata entity data interface. |
+| `CONCORDANCE_WDQS_BASE_URL` | Endpoint, required | The address of the Wikidata SPARQL endpoint. |
 
 Transport, auth, TLS profile, retries and credential rotation are SDK components; see the scion-sdk documentation for the inherited `SCION_*` and `MCP_*` variables.
 

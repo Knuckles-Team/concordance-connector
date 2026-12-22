@@ -55,11 +55,11 @@ class WikidataApiApi:
         self._http = http
 
     def entity_json(self, qid: str) -> dict[str, Any]:
-        """GET /entity/{qid}.json: Entity data as JSON by QID."""
+        """GET /wiki/Special:EntityData/{qid}.json: Entity data as JSON by QID."""
         _require_id(qid, "qid")
         return _send(
             self._http.get,
-            f"/entity/{qid}.json",
+            f"/wiki/Special:EntityData/{qid}.json",
         )
 
 
@@ -69,12 +69,10 @@ class WikidataSparqlApi:
     def __init__(self, http: Any) -> None:
         self._http = http
 
-    def sparql_query(
-        self, query: str | None = None, format: str | None = None
-    ) -> dict[str, Any]:
+    def sparql_query(self, query: str) -> dict[str, Any]:
         """GET /sparql: Run a SPARQL query against Wikidata."""
         return _send(
             self._http.get,
             "/sparql",
-            params=_compact({"query": query, "format": format}),
+            params=_compact({"format": "json", "query": query}),
         )

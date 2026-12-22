@@ -18,7 +18,7 @@ upstreams:
   operations:
   - name: entity_json
     method: GET
-    path: /entity/{qid}.json
+    path: /wiki/Special:EntityData/{qid}.json
     summary: Entity data as JSON by QID.
 - prefix: wikidata_sparql
   auth: none
@@ -32,8 +32,9 @@ upstreams:
     path: /sparql
     summary: Run a SPARQL query against Wikidata.
     query:
-    - query
-    - format
+    - query!
+    fixed:
+      format: json
 joins:
 - question: Which taxa and compounds in fieldguide and periodica resolve to the same concordance QIDs
     as the ships, places and minerals the fleet tracks?
